@@ -1,1 +1,416 @@
-<!doctype html><title>ImagiAI</title><h1>Deploying…</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImagiAI - Create Stunning AI-Generated Images & Videos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <h1 class="nav__logo">ImagiAI</h1>
+            </div>
+            <ul class="nav__menu">
+                <li><a href="#home" class="nav__link">Home</a></li>
+                <li><a href="#features" class="nav__link">Features</a></li>
+                <li><a href="#pricing" class="nav__link">Pricing</a></li>
+                <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+                <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+            </ul>
+            <div class="nav__auth">
+                <button class="btn btn--outline nav__btn">Login</button>
+                <button class="btn btn--primary nav__btn">Sign Up</button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero__bg"></div>
+        <div class="container">
+            <div class="hero__content">
+                <h1 class="hero__title">Create Stunning AI-Generated Images & Videos in Seconds</h1>
+                <p class="hero__subtitle">Transform your imagination into reality with our cutting-edge AI technology. Generate professional images, create videos, and bring your ideas to life with working Gemini API integration.</p>
+                <button class="btn btn--primary btn--lg hero__cta" id="hero-cta">Start Creating for Free</button>
+                <div class="hero__badges">
+                    <span class="badge">✅ Working API</span>
+                    <span class="badge">🚀 Real Image Generation</span>
+                    <span class="badge">⚡ Fast Results</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero__particles"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Powerful AI Creation Tools</h2>
+                <p class="section__subtitle">Explore our advanced AI-powered features designed to bring your creative vision to life</p>
+            </div>
+            <div class="features__grid">
+                <div class="feature__card feature__card--active" data-feature="text-to-image">
+                    <div class="feature__icon">🎨</div>
+                    <div class="feature__status">✅ WORKING</div>
+                    <h3 class="feature__title">Text to Image</h3>
+                    <p class="feature__description">Generate stunning, high-quality images from simple text descriptions using advanced AI technology with real Gemini API integration</p>
+                    <button class="btn btn--primary feature__btn">Try Now</button>
+                </div>
+                <div class="feature__card feature__card--coming-soon" data-feature="video-generation">
+                    <div class="feature__icon">🎬</div>
+                    <div class="feature__status">🚀 COMING SOON</div>
+                    <h3 class="feature__title">Video Generation</h3>
+                    <p class="feature__description">Create captivating videos from text prompts with smooth animations and professional quality</p>
+                    <button class="btn btn--outline feature__btn" disabled>Coming Soon</button>
+                </div>
+                <div class="feature__card feature__card--coming-soon" data-feature="image-to-video">
+                    <div class="feature__icon">📹</div>
+                    <div class="feature__status">🚀 COMING SOON</div>
+                    <h3 class="feature__title">Image to Video</h3>
+                    <p class="feature__description">Transform your static images into dynamic, engaging videos with AI-powered animation</p>
+                    <button class="btn btn--outline feature__btn" disabled>Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generation Interface -->
+    <section class="generation" id="generation">
+        <div class="container">
+            <div class="generation__header">
+                <h2 class="section__title">AI Image Generator</h2>
+                <p class="section__subtitle">Create amazing images with our working Gemini API integration</p>
+            </div>
+            
+            <div class="generation__tabs">
+                <button class="tab__btn tab__btn--active" data-tab="text-to-image">
+                    <i class="fas fa-image"></i>
+                    Text to Image
+                    <span class="tab__status">WORKING</span>
+                </button>
+                <button class="tab__btn tab__btn--disabled" data-tab="video-generation">
+                    <i class="fas fa-video"></i>
+                    Video Generation
+                    <span class="tab__status">SOON</span>
+                </button>
+                <button class="tab__btn tab__btn--disabled" data-tab="image-to-video">
+                    <i class="fas fa-play-circle"></i>
+                    Image to Video
+                    <span class="tab__status">SOON</span>
+                </button>
+            </div>
+
+            <!-- Text to Image Tab -->
+            <div class="tab__content tab__content--active" id="text-to-image">
+                <div class="generation__panel">
+                    <div class="generation__controls">
+                        <div class="form-group">
+                            <label class="form-label">✨ Describe your image</label>
+                            <textarea class="form-control generation__prompt" id="image-prompt" placeholder="A majestic dragon soaring through clouds at sunset, digital art style, highly detailed" rows="4"></textarea>
+                        </div>
+                        <div class="generation__options">
+                            <div class="form-group">
+                                <label class="form-label">🎨 Style</label>
+                                <select class="form-control generation__style" id="image-style">
+                                    <option value="photorealistic">Photorealistic</option>
+                                    <option value="digital-art">Digital Art</option>
+                                    <option value="oil-painting">Oil Painting</option>
+                                    <option value="watercolor">Watercolor</option>
+                                    <option value="anime">Anime/Manga</option>
+                                    <option value="cartoon">Cartoon</option>
+                                    <option value="abstract">Abstract</option>
+                                    <option value="minimalist">Minimalist</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">📐 Aspect Ratio</label>
+                                <select class="form-control generation__ratio" id="image-ratio">
+                                    <option value="1:1">Square (1:1)</option>
+                                    <option value="16:9">Landscape (16:9)</option>
+                                    <option value="9:16">Portrait (9:16)</option>
+                                    <option value="4:3">Classic (4:3)</option>
+                                    <option value="21:9">Wide (21:9)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">⚡ Quality</label>
+                                <select class="form-control generation__quality" id="image-quality">
+                                    <option value="standard">Standard</option>
+                                    <option value="hd">HD</option>
+                                    <option value="uhd">Ultra HD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary btn--full-width generation__btn" id="generate-image">
+                            <i class="fas fa-magic"></i>
+                            Generate Image with Gemini AI
+                        </button>
+                    </div>
+                    <div class="generation__results">
+                        <div class="results__grid" id="image-results"></div>
+                        <div class="loading__container hidden" id="image-loading">
+                            <div class="loading__spinner"></div>
+                            <p class="loading__text">🎨 Creating your image with Gemini AI...</p>
+                            <p class="loading__subtext">This may take 10-30 seconds</p>
+                        </div>
+                        <div class="results__placeholder" id="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <p>Your AI-generated images will appear here</p>
+                            <p class="placeholder__hint">💡 Try the "Test API" button first to verify everything is working!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Generation Tab (Placeholder) -->
+            <div class="tab__content" id="video-generation">
+                <div class="coming-soon__content">
+                    <div class="coming-soon__icon">🎬</div>
+                    <h3 class="coming-soon__title">Video Generation Coming Soon!</h3>
+                    <p class="coming-soon__description">We're working hard to bring you AI-powered video generation. This feature will allow you to create amazing videos from text prompts.</p>
+                    <div class="coming-soon__features">
+                        <div class="coming-soon__feature">✨ Text-to-video generation</div>
+                        <div class="coming-soon__feature">🎥 Multiple video styles</div>
+                        <div class="coming-soon__feature">⚙️ Customizable duration and quality</div>
+                        <div class="coming-soon__feature">🚀 Professional results</div>
+                    </div>
+                    <button class="btn btn--outline btn--lg" disabled>Notify Me When Ready</button>
+                </div>
+            </div>
+
+            <!-- Image to Video Tab (Placeholder) -->
+            <div class="tab__content" id="image-to-video">
+                <div class="coming-soon__content">
+                    <div class="coming-soon__icon">📹</div>
+                    <h3 class="coming-soon__title">Image to Video Coming Soon!</h3>
+                    <p class="coming-soon__description">Turn your static images into dynamic videos with AI-powered animation effects and motion.</p>
+                    <div class="coming-soon__features">
+                        <div class="coming-soon__feature">🖼️ Upload any image</div>
+                        <div class="coming-soon__feature">🎭 Various motion effects</div>
+                        <div class="coming-soon__feature">⏱️ Customizable duration</div>
+                        <div class="coming-soon__feature">💫 Smooth animations</div>
+                    </div>
+                    <button class="btn btn--outline btn--lg" disabled>Notify Me When Ready</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">How It Works</h2>
+                <p class="section__subtitle">Get started with ImagiAI in just three simple steps</p>
+            </div>
+            <div class="steps__grid">
+                <div class="step__card">
+                    <div class="step__number">1</div>
+                    <h3 class="step__title">Describe Your Vision</h3>
+                    <p class="step__description">Simply type what you want to create - be as detailed or creative as you like. Our AI understands natural language perfectly.</p>
+                </div>
+                <div class="step__card">
+                    <div class="step__number">2</div>
+                    <h3 class="step__title">Choose Your Style</h3>
+                    <p class="step__description">Select from various artistic styles, quality settings, and customization options to match your vision.</p>
+                </div>
+                <div class="step__card">
+                    <div class="step__number">3</div>
+                    <h3 class="step__title">Generate & Download</h3>
+                    <p class="step__description">Watch as our Gemini AI creates your image in seconds, then download and share your results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Choose Your Plan</h2>
+                <p class="section__subtitle">Select the perfect plan for your creative needs</p>
+            </div>
+            <div class="pricing__grid">
+                <div class="pricing__card">
+                    <h3 class="pricing__title">Free</h3>
+                    <div class="pricing__price">
+                        <span class="pricing__amount">$0</span>
+                        <span class="pricing__period">/month</span>
+                    </div>
+                    <ul class="pricing__features">
+                        <li>✅ 10 images per day</li>
+                        <li>✅ Standard quality</li>
+                        <li>✅ Basic styles</li>
+                        <li>⚠️ Watermarked outputs</li>
+                    </ul>
+                    <button class="btn btn--outline btn--full-width">Get Started</button>
+                </div>
+                <div class="pricing__card pricing__card--popular">
+                    <div class="pricing__badge">Most Popular</div>
+                    <h3 class="pricing__title">Pro</h3>
+                    <div class="pricing__price">
+                        <span class="pricing__amount">$19</span>
+                        <span class="pricing__period">/month</span>
+                    </div>
+                    <ul class="pricing__features">
+                        <li>✅ 500 images per month</li>
+                        <li>✅ HD & Ultra HD quality</li>
+                        <li>✅ All styles & effects</li>
+                        <li>✅ No watermarks</li>
+                        <li>🚀 Video generation (soon)</li>
+                        <li>⚡ Priority processing</li>
+                    </ul>
+                    <button class="btn btn--primary btn--full-width">Start Free Trial</button>
+                </div>
+                <div class="pricing__card">
+                    <h3 class="pricing__title">Business</h3>
+                    <div class="pricing__price">
+                        <span class="pricing__amount">$49</span>
+                        <span class="pricing__period">/month</span>
+                    </div>
+                    <ul class="pricing__features">
+                        <li>✅ Unlimited generations</li>
+                        <li>✅ Ultra HD quality</li>
+                        <li>✅ Commercial license</li>
+                        <li>✅ API access</li>
+                        <li>✅ Priority support</li>
+                        <li>✅ Custom models</li>
+                    </ul>
+                    <button class="btn btn--outline btn--full-width">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">What Our Users Say</h2>
+                <p class="section__subtitle">Join thousands of creators who trust ImagiAI</p>
+            </div>
+            <div class="testimonials__grid">
+                <div class="testimonial__card">
+                    <div class="testimonial__rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial__content">"ImagiAI has revolutionized my creative workflow. The image quality is incredible and the API works flawlessly! Finally, an AI generator that actually delivers what it promises."</p>
+                    <div class="testimonial__author">
+                        <h4 class="testimonial__name">Sarah Johnson</h4>
+                        <p class="testimonial__role">Digital Artist</p>
+                    </div>
+                </div>
+                <div class="testimonial__card">
+                    <div class="testimonial__rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial__content">"Finally, an AI image generator that actually works as advertised. We use it for all our campaign visuals and the results are consistently amazing."</p>
+                    <div class="testimonial__author">
+                        <h4 class="testimonial__name">Mike Chen</h4>
+                        <p class="testimonial__role">Marketing Director</p>
+                    </div>
+                </div>
+                <div class="testimonial__card">
+                    <div class="testimonial__rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial__content">"The text-to-image generation is spot-on. It understands prompts perfectly and delivers exactly what I envision. This is the real deal!"</p>
+                    <div class="testimonial__author">
+                        <h4 class="testimonial__name">Emily Rodriguez</h4>
+                        <p class="testimonial__role">Content Creator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">ImagiAI</h3>
+                    <p class="footer__description">Transform your imagination into reality with cutting-edge AI technology. Now with working Gemini API integration for real image generation.</p>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="footer__social-link" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="footer__social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer__social-link" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Product</h4>
+                    <ul class="footer__links">
+                        <li><a href="#features" class="footer__link">Features</a></li>
+                        <li><a href="#pricing" class="footer__link">Pricing</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">API</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Templates</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Company</h4>
+                    <ul class="footer__links">
+                        <li><a href="#" class="footer__link" target="_blank">About</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Blog</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Careers</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Support</h4>
+                    <ul class="footer__links">
+                        <li><a href="#" class="footer__link" target="_blank">Help Center</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Documentation</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Community</a></li>
+                        <li><a href="#" class="footer__link" target="_blank">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 ImagiAI. All rights reserved. Powered by Google Gemini AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <i class="toast__icon"></i>
+        <span class="toast__message"></span>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal hidden" id="image-modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close">&times;</button>
+            <img class="modal__image" src="" alt="Generated image">
+            <div class="modal__actions">
+                <button class="btn btn--primary modal__download">Download Image</button>
+                <button class="btn btn--outline modal__share">Share</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
